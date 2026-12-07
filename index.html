@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Residência Fiscal Brasil × Argentina — Dayse e Joaquim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1E2761; --navy-2:#141a45; --gold:#C9A84C; --gold-soft:rgba(201,168,76,.14);
+  --bg:#0A0C1A; --card:#11152e; --card-2:#161b3a; --line:rgba(201,168,76,.22);
+  --txt:#E9EAF2; --muted:#A4A8C2; --ok:#5FBF8F; --warn:#E3A857; --bad:#E07A7A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'DM Sans',system-ui,sans-serif;line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.25}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* Gate */
+#gate{position:fixed;inset:0;background:radial-gradient(circle at 30% 20%,#1E2761 0%,#0A0C1A 65%);display:flex;align-items:center;justify-content:center;z-index:100;padding:24px}
+.gate-box{background:rgba(17,21,46,.92);border:1px solid var(--line);border-radius:18px;padding:40px 34px;max-width:400px;width:100%;text-align:center}
+.gate-box .mono{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Playfair Display';color:var(--gold);font-size:22px}
+.gate-box h2{font-size:22px;margin-bottom:6px}
+.gate-box p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.gate-box input{width:100%;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:#0c0f24;color:var(--txt);font-size:15px;font-family:inherit;text-align:center;letter-spacing:.5px}
+.gate-box input:focus{outline:none;border-color:var(--gold)}
+.gate-box button{margin-top:12px;width:100%;padding:13px;border:none;border-radius:10px;background:var(--gold);color:#0A0C1A;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+#gate-err{color:var(--bad);font-size:13px;margin-top:10px;min-height:18px}
+#app{display:none}
+
+/* Hero */
+header.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 55%,var(--bg) 100%);border-bottom:1px solid var(--line);padding:64px 0 56px}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:2.5px;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(30px,5vw,46px);margin:14px 0 14px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p.lead{color:#C9CCE0;max-width:680px;font-size:17px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{border:1px solid var(--line);background:rgba(10,12,26,.35);border-radius:999px;padding:6px 14px;font-size:13px;color:#D6D8E8}
+.chip b{color:var(--gold);font-weight:600}
+
+/* Nav */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(10,12,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,76,.12)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.toc a{flex:none;color:var(--muted);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px;white-space:nowrap}
+nav.toc a:hover{color:var(--gold);background:var(--gold-soft)}
+
+section{padding:58px 0 10px}
+.sec-head{margin-bottom:26px}
+.sec-num{color:var(--gold);font-family:'Playfair Display';font-size:15px;letter-spacing:1px}
+.sec-head h2{font-size:clamp(24px,3.4vw,32px);margin-top:4px}
+.sec-head p{color:var(--muted);margin-top:8px;max-width:720px}
+
+.card{background:var(--card);border:1px solid rgba(201,168,76,.14);border-radius:16px;padding:24px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p,.card li{color:#C9CCE0;font-size:15px}
+.card ul{padding-left:18px}
+.card li{margin:5px 0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:6px;margin-bottom:10px}
+.tag.gold{background:var(--gold-soft);color:var(--gold)}
+.tag.ok{background:rgba(95,191,143,.14);color:var(--ok)}
+.tag.warn{background:rgba(227,168,87,.14);color:var(--warn)}
+.tag.bad{background:rgba(224,122,122,.14);color:var(--bad)}
+
+/* Situation */
+.situation{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}
+.flag-card{text-align:center}
+.flag-card .big{font-family:'Playfair Display';font-size:24px;color:var(--gold);margin:6px 0}
+.vs{display:flex;align-items:center;justify-content:center;font-family:'Playfair Display';color:var(--gold);font-size:22px}
+.alert{border-left:3px solid var(--warn);background:rgba(227,168,87,.07);border-radius:0 12px 12px 0;padding:16px 20px;margin-top:18px;color:#E8DCC4;font-size:15px}
+.alert b{color:var(--warn)}
+.note{border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 12px 12px 0;padding:16px 20px;margin-top:18px;color:#E9E3CF;font-size:15px}
+
+/* Accordion */
+.acc{border:1px solid rgba(201,168,76,.14);border-radius:14px;background:var(--card);margin-bottom:10px;overflow:hidden}
+.acc button{width:100%;text-align:left;background:none;border:none;color:var(--txt);padding:18px 22px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.acc button .ico{color:var(--gold);font-size:22px;transition:transform .25s;flex:none}
+.acc.open button .ico{transform:rotate(45deg)}
+.acc .body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.acc .body-in{padding:0 22px 20px;color:#C9CCE0;font-size:15px}
+.acc .body-in p+p{margin-top:8px}
+.acc .art{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+
+/* Table */
+.tbl-wrap{overflow-x:auto;border-radius:16px;border:1px solid rgba(201,168,76,.14)}
+table{width:100%;border-collapse:collapse;min-width:640px;background:var(--card)}
+th,td{padding:14px 16px;text-align:left;font-size:14.5px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.05)}
+th{background:var(--navy);color:var(--gold);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.8px}
+td:first-child{color:#fff;font-weight:600;width:24%}
+td{color:#C9CCE0}
+tr:last-child td{border-bottom:none}
+.good{color:var(--ok);font-weight:600}
+.badc{color:var(--bad);font-weight:600}
+.neu{color:var(--warn);font-weight:600}
+
+/* Formula */
+.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:28px 18px;text-align:center}
+.formula .box{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px}
+.formula .box small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.formula .box b{font-family:'Playfair Display';font-size:19px;color:#fff}
+.formula .op{font-family:'Playfair Display';color:var(--gold);font-size:26px}
+.formula .res{background:var(--gold);border-color:var(--gold)}
+.formula .res small{color:#3a2f10}
+.formula .res b{color:#0A0C1A}
+
+/* Verdict */
+.verdict{background:linear-gradient(135deg,rgba(201,168,76,.16),rgba(30,39,97,.5));border:1px solid var(--gold);border-radius:18px;padding:28px}
+.verdict h3{font-size:22px;color:var(--gold);margin-bottom:10px}
+.verdict p{color:#E3E4EE}
+
+/* Steps */
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid rgba(201,168,76,.14);border-radius:14px;padding:18px 20px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold);color:var(--gold);font-family:'Playfair Display';display:flex;align-items:center;justify-content:center;font-size:16px}
+.step h4{font-size:16px;margin-bottom:3px}
+.step p{color:#C9CCE0;font-size:14.5px}
+
+/* Checklist */
+.ck-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.counter{font-family:'Playfair Display';color:var(--gold);font-size:20px}
+.bar{height:6px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border-radius:12px;background:var(--card);border:1px solid rgba(201,168,76,.1);margin-bottom:8px;cursor:pointer;user-select:none}
+.ck .box{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin-top:1px;color:#0A0C1A;font-size:14px;font-weight:700}
+.ck.done .box{background:var(--gold)}
+.ck.done span{color:var(--muted);text-decoration:line-through}
+.ck span{font-size:15px;color:#D6D8E8}
+.ck-group{color:var(--gold);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin:20px 0 10px}
+
+/* Footer */
+.cta{text-align:center;padding:46px 24px;margin-top:50px;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(30,39,97,.45))}
+.cta h2{font-size:26px;margin-bottom:8px}
+.cta p{color:var(--muted);margin-bottom:22px}
+.btn{display:inline-block;background:var(--gold);color:#0A0C1A;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:12px}
+.sign{margin-top:30px;color:#D6D8E8}
+.sign b{font-family:'Playfair Display';font-size:20px;color:#fff;display:block}
+.sign small{color:var(--gold);letter-spacing:1px}
+.disc{max-width:780px;margin:26px auto 0;color:#7E829E;font-size:12.5px;line-height:1.6}
+
+@media (max-width:720px){
+  .situation{grid-template-columns:1fr}
+  .vs{padding:4px 0}
+  section{padding-top:44px}
+  .hero{padding:48px 0 40px}
+}
+@media print{
+  #gate{display:none!important} #app{display:block!important}
+  nav.toc{display:none}
+  .acc .body{max-height:none!important}
+  body{background:#0A0C1A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- ACESSO -->
+<div id="gate">
+  <div class="gate-box">
+    <div class="mono">MM</div>
+    <h2>Material reservado</h2>
+    <p>Residência fiscal Brasil × Argentina<br>Dayse e Joaquim</p>
+    <input id="pw" type="password" placeholder="Digite a senha" autocomplete="off">
+    <button id="enter">Acessar</button>
+    <div id="gate-err"></div>
+  </div>
+</div>
+
+<div id="app">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Orientação tributária internacional · Dezembro 2026</div>
+    <h1>Morar na Argentina e investir no Brasil:<br><em>vale a pena fazer a saída fiscal?</em></h1>
+    <p class="lead">Um guia para decidir, com segurança, onde a Dayse deve ser residente fiscal e como os investimentos no Brasil passam a ser tributados em cada cenário.</p>
+    <div class="hero-meta">
+      <span class="chip">Clientes: <b>Dayse e Joaquim</b></span>
+      <span class="chip">Residência: <b>Buenos Aires</b></span>
+      <span class="chip">Investimentos: <b>Brasil</b></span>
+      <span class="chip">Status hoje: <b>sem saída fiscal</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#s1">1. Situação hoje</a>
+  <a href="#s2">2. O acordo</a>
+  <a href="#s3">3. Como o imposto se soma</a>
+  <a href="#s4">4. Cenários</a>
+  <a href="#s5">5. Para vocês</a>
+  <a href="#s6">6. Regularização</a>
+  <a href="#s7">7. Carteira</a>
+  <a href="#s8">8. Checklist</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="s1">
+  <div class="sec-head">
+    <div class="sec-num">01</div>
+    <h2>Onde a Dayse está hoje</h2>
+    <p>Na prática, ela vive na Argentina. Para a Receita Federal e para as instituições no Brasil, ela continua residente no Brasil.</p>
+  </div>
+  <div class="situation">
+    <div class="card flag-card">
+      <span class="tag gold">Na realidade</span>
+      <div class="big">Argentina</div>
+      <p>Mora e trabalha em Buenos Aires. Pela lei argentina, o residente declara a renda e o patrimônio do mundo todo, inclusive a carteira no Brasil.</p>
+    </div>
+    <div class="vs">×</div>
+    <div class="card flag-card">
+      <span class="tag warn">No papel</span>
+      <div class="big">Brasil</div>
+      <p>Sem a saída fiscal, o CPF segue como residente. Bancos e corretoras retêm imposto como se ela morasse aqui.</p>
+    </div>
+  </div>
+  <div class="alert"><b>Zona cinzenta:</b> quem é tratado como residente nos dois países pode ter de declarar a mesma renda duas vezes, corre risco de cair em malha e fica com regras desalinhadas entre os dois lados. O objetivo deste material é deixar essa situação coerente com a vida real.</div>
+  <div class="note"><b>E o Joaquim?</b> Como argentino residente na Argentina, ele não é afetado pelas regras brasileiras de saída fiscal. A análise abaixo é sobre a Dayse.</div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <div class="sec-head">
+    <div class="sec-num">02</div>
+    <h2>O que diz o acordo Brasil–Argentina</h2>
+    <p>Os dois países têm uma convenção para evitar a dupla tributação. Ela foi assinada em 1980 e atualizada pelo protocolo de 2017 (no Brasil, Decreto 9.482/2018). Toque em cada ponto para ver os detalhes.</p>
+  </div>
+
+  <div class="acc"><button>Quem fica com a residência se ela for residente nos dois países <span class="ico">+</span></button>
+    <div class="body"><div class="body-in">
+      <p class="art">Artigo IV · Critérios de desempate, em ordem</p>
+      <p>1) Onde ela tem <b>moradia permanente</b>. 2) Se tiver nos dois, onde está o <b>centro de interesses vitais</b> (família, trabalho, vida econômica). 3) Onde ela <b>mora habitualmente</b>. 4) A <b>nacionalidade</b>. 5) Por último, um acordo entre as autoridades dos dois países.</p>
+      <p>Com casa, casamento e trabalho em Buenos Aires, os critérios tendem a apontar para a <b>Argentina</b>.</p>
+    </div></div></div>
+
+  <div class="acc"><button>Limites de imposto retido no Brasil <span class="ico">+</span></button>
+    <div class="body"><div class="body-in">
+      <p class="art">Artigos X e XI · Redação do protocolo de 2017</p>
+      <p><b>Dividendos:</b> no máximo 15% para pessoa física. O limite de 10% vale só para empresas com 25% ou mais do capital da pagadora.</p>
+      <p><b>Juros:</b> no máximo 15%.</p>
+      <p>A retenção brasileira de 10% sobre dividendos para não residentes, em vigor desde jan/2026, fica dentro desse limite.</p>
+    </div></div></div>
+
+  <div class="acc"><button>Como se evita pagar duas vezes: crédito de imposto <span class="ico">+</span></button>
+    <div class="body"><div class="body-in">
+      <p class="art">Artigo XXIII · Método de crédito</p>
+      <p>O país onde ela é residente <b>desconta do imposto dele o valor já pago no outro país</b>, até o limite do imposto que ele mesmo cobraria sobre aquela renda.</p>
+      <p>Antes do protocolo, a Argentina isentava a renda tributada no Brasil. Hoje, os dois lados usam o crédito.</p>
+    </div></div></div>
+
+  <div class="acc"><button>Ganhos de capital (venda de investimentos) <span class="ico">+</span></button>
+    <div class="body"><div class="body-in">
+      <p class="art">Artigo XIII</p>
+      <p>Cada país pode tributar o ganho na venda de bens conforme a própria lei. Na prática, os dois podem cobrar, e o crédito resolve a sobreposição.</p>
+    </div></div></div>
+
+  <div class="acc"><button>Troca de informações entre os fiscos <span class="ico">+</span></button>
+    <div class="body"><div class="body-in">
+      <p class="art">Artigo XXVI · Redação do protocolo de 2017</p>
+      <p>A troca ficou ampla: um país não pode negar dados só porque estão em bancos ou corretoras. Somado à troca automática internacional (padrão CRS da OCDE), <b>a Argentina tem meios de saber da carteira no Brasil</b>, e o Brasil da renda na Argentina.</p>
+    </div></div></div>
+
+  <div class="acc"><button>Previdência social (INSS) <span class="ico">+</span></button>
+    <div class="body"><div class="body-in">
+      <p class="art">Acordo Multilateral de Seguridade Social do Mercosul</p>
+      <p>Os dois países participam do acordo do Mercosul, que permite somar o tempo de contribuição no Brasil e na Argentina para fins de aposentadoria. Vale considerar se a Dayse tem contribuições ao INSS.</p>
+    </div></div></div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <div class="sec-head">
+    <div class="sec-num">03</div>
+    <h2>Como o imposto se soma</h2>
+    <p>Por causa do crédito, cada renda tende a pagar, no final, o <b>maior</b> dos dois impostos, e não a soma deles.</p>
+  </div>
+  <div class="card formula">
+    <div class="box"><small>Imposto no Brasil</small><b>Brasil cobra</b></div>
+    <div class="op">+</div>
+    <div class="box"><small>Imposto na Argentina</small><b>Argentina cobra a diferença</b></div>
+    <div class="op">=</div>
+    <div class="box res"><small>Carga final</small><b>O maior dos dois</b></div>
+  </div>
+  <div class="note"><b>Consequência importante:</b> uma isenção brasileira (por exemplo, Tesouro Direto para não residente) <b>não é necessariamente economia</b>. Se a Argentina tributa essa renda, ela cobra o que o Brasil deixou de cobrar. O ganho de fazer a saída vem principalmente de <b>tirar a renda argentina do alcance do IR brasileiro</b>, de declarar em um país só e de ter segurança jurídica.</div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <div class="sec-head">
+    <div class="sec-num">04</div>
+    <h2>Os dois cenários lado a lado</h2>
+    <p>Comparativo das principais regras para a Dayse em cada caminho.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tema</th><th>Continuar residente no Brasil</th><th>Fazer a saída fiscal</th></tr></thead>
+      <tbody>
+        <tr><td>Salário na Argentina</td><td><span class="badc">Tributado no Brasil também</span>, pela tabela de até 27,5% (carnê-leão), com crédito do imposto argentino</td><td><span class="good">Só a Argentina tributa</span></td></tr>
+        <tr><td>Declarações</td><td><span class="badc">Duas por ano</span> (Brasil e Argentina), com tudo declarado nas duas</td><td><span class="good">Uma por ano</span> (Argentina). No Brasil, a fonte pagadora retém o imposto</td></tr>
+        <tr><td>Renda fixa bancária (CDB etc.)</td><td>Tabela regressiva: 22,5% a 15%</td><td>Alíquota fixa de 15%</td></tr>
+        <tr><td>Tesouro Direto</td><td>Tabela regressiva: 22,5% a 15%</td><td><span class="good">Isento</span> no regime de investidor não residente</td></tr>
+        <tr><td>Ações em bolsa</td><td>15% sobre o ganho, com isenção para vendas de até R$ 20 mil/mês</td><td><span class="good">Ganho isento</span> no regime de investidor não residente</td></tr>
+        <tr><td>Dividendos</td><td>Retenção de 10% só acima de R$ 50 mil/mês por empresa</td><td><span class="badc">10% retidos sobre qualquer valor</span></td></tr>
+        <tr><td>LCI, LCA, FIIs, previdência</td><td>Regras de pessoa física residente</td><td><span class="neu">Confirmar produto a produto</span> com a instituição</td></tr>
+        <tr><td>Do lado argentino</td><td colspan="2">Nos dois casos, a carteira brasileira entra no Ganancias e no Bienes Personales, e o imposto pago no Brasil vira crédito</td></tr>
+        <tr><td>Risco fiscal</td><td><span class="badc">Alto</span>: dupla residência, malha, situação incoerente com a realidade</td><td><span class="good">Baixo</span>: situação alinhada com a vida real</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <div class="sec-head">
+    <div class="sec-num">05</div>
+    <h2>Aplicando ao caso de vocês</h2>
+    <p>Fatores que indicam que vale fazer a saída fiscal e pontos que ainda precisamos confirmar.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag ok">Favorecem a saída</span>
+      <ul>
+        <li>Moradia, casamento e vida estabelecidos em Buenos Aires</li>
+        <li>Os dois trabalham em banco na Argentina: a renda principal é argentina</li>
+        <li>Sem planos imediatos de voltar a morar no Brasil (a viagem de fev/2027 é visita)</li>
+        <li>Carteira no Brasil ainda em formação: dá para estruturá-la já no modelo de não residente</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag warn">Precisamos confirmar</span>
+      <ul>
+        <li>Em que mês e ano a Dayse se mudou e se a mudança foi definitiva desde o início</li>
+        <li>Se ela continuou entregando o IR no Brasil depois de sair</li>
+        <li>Se ela tem renda paga por fonte brasileira, MEI ou CNPJ no Brasil</li>
+        <li>Se ela tem previdência privada, imóvel ou contribuições ao INSS no Brasil</li>
+        <li>Se o BTG atende a conta como não residente</li>
+      </ul>
+    </div>
+  </div>
+  <div class="verdict" style="margin-top:18px">
+    <h3>Nossa leitura preliminar</h3>
+    <p>Como a vida e a renda da Dayse estão na Argentina, <b>a saída fiscal tende a ser o caminho mais seguro e eficiente</b>. Ela tira o salário argentino do IR brasileiro, reduz as declarações a uma só e encerra o risco de dupla residência. Os investimentos no Brasil continuam permitidos, com regras próprias para não residente. A decisão final depende das confirmações acima e da validação por um contador que atue nos dois países.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <div class="sec-head">
+    <div class="sec-num">06</div>
+    <h2>Como regularizar</h2>
+    <p>O procedimento depende de quanto tempo faz desde a mudança. As orientações são da própria Receita Federal.</p>
+  </div>
+  <div class="tbl-wrap" style="margin-bottom:22px">
+    <table>
+      <thead><tr><th>Quando saiu</th><th>O que entregar</th><th>Custo</th></tr></thead>
+      <tbody>
+        <tr><td>No ano passado</td><td>Comunicação de Saída Definitiva (CSDP) até o último dia de fevereiro e Declaração de Saída Definitiva (DSDP) no prazo da declaração anual</td><td class="good">Sem multa</td></tr>
+        <tr><td>Há mais tempo, até 6 anos</td><td>Só a DSDP (a CSDP deixa de ser aceita fora do prazo), mais as declarações anuais que ficaram para trás</td><td class="neu">Multa de R$ 165,74 ou 1% ao mês, com teto de 20% do imposto devido</td></tr>
+        <tr><td>Mais de 6 anos</td><td>Obrigações já caducaram: só a regularização do CPF por e-mail à Receita</td><td class="good">Sem multa</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="steps">
+    <div class="step"><div><h4>Definir a data de saída</h4><p>Com base em quando a Dayse se mudou e no visto ou residência argentina dela.</p></div></div>
+    <div class="step"><div><h4>Entregar a declaração de saída à Receita</h4><p>DSDP (e CSDP, se ainda no prazo), com apoio de contador.</p></div></div>
+    <div class="step"><div><h4>Avisar bancos e corretoras no Brasil</h4><p>Informar formalmente a nova condição e a data de saída, para que a retenção passe a ser de não residente.</p></div></div>
+    <div class="step"><div><h4>Ajustar a conta de investimentos</h4><p>Regularizar a conta como investidora não residente (Resolução Conjunta BCB/CVM nº 13/2024), com representante legal quando exigido.</p></div></div>
+    <div class="step"><div><h4>Alinhar com o contador argentino</h4><p>Declarar a carteira brasileira no Ganancias e no Bienes Personales e usar o imposto pago no Brasil como crédito.</p></div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <div class="sec-head">
+    <div class="sec-num">07</div>
+    <h2>O que muda na carteira</h2>
+    <p>A carteira no Brasil continua, mas passa a ser montada com as regras de não residente.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><span class="tag ok">Ganham atratividade</span><h3>Tesouro e bolsa</h3><p>Isentos no Brasil no regime de investidor não residente. Lembrando que a Argentina pode tributar essa renda.</p></div>
+    <div class="card"><span class="tag gold">Seguem relevantes</span><h3>Renda fixa bancária</h3><p>Alíquota fixa de 15%. Para prazos longos fica igual à de residente; para prazos curtos, melhora.</p></div>
+    <div class="card"><span class="tag bad">Perdem força</span><h3>Foco em dividendos</h3><p>10% retidos sobre qualquer valor. ETFs e empresas que reinvestem o lucro tendem a ser mais eficientes.</p></div>
+    <div class="card"><span class="tag warn">Confirmar</span><h3>LCI, LCA, FIIs, previdência</h3><p>Têm detalhes próprios para não residente. Vamos validar produto a produto antes de qualquer movimentação.</p></div>
+    <div class="card"><span class="tag warn">Antes da saída</span><h3>Evitar realizar ganhos</h3><p>Se possível, adiar vendas com lucro relevante em bolsa até a regularização.</p></div>
+    <div class="card"><span class="tag gold">Operacional</span><h3>Corretora</h3><p>Confirmar se o BTG mantém a conta como não residente. Se não, planejar a portabilidade com antecedência.</p></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <div class="sec-head">
+    <div class="sec-num">08</div>
+    <h2>Checklist da reunião</h2>
+    <p>Informações e documentos para fecharmos a análise. Marque conforme formos avançando.</p>
+  </div>
+  <div class="card">
+    <div class="ck-head"><span style="color:var(--muted);font-size:14px">Progresso</span><span class="counter" id="ck-count">0 / 0</span></div>
+    <div class="bar"><i id="ck-bar"></i></div>
+
+    <div class="ck-group">Mudança e residência</div>
+    <div class="ck"><div class="box"></div><span>Mês e ano em que a Dayse se mudou para a Argentina</span></div>
+    <div class="ck"><div class="box"></div><span>Tipo de residência na Argentina (temporária ou permanente) e documento</span></div>
+    <div class="ck"><div class="box"></div><span>Se já declara Ganancias e Bienes Personales na Argentina</span></div>
+
+    <div class="ck-group">Brasil</div>
+    <div class="ck"><div class="box"></div><span>Últimas declarações de IR entregues no Brasil (anos e recibos)</span></div>
+    <div class="ck"><div class="box"></div><span>Se tem MEI, CNPJ, imóvel, aluguel ou renda paga por fonte brasileira</span></div>
+    <div class="ck"><div class="box"></div><span>Previdência privada (PGBL/VGBL) e contribuições ao INSS</span></div>
+
+    <div class="ck-group">Investimentos</div>
+    <div class="ck"><div class="box"></div><span>Posição atual por corretora e banco, com ganhos ainda não realizados</span></div>
+    <div class="ck"><div class="box"></div><span>Confirmar com o BTG o atendimento a não residente</span></div>
+
+    <div class="ck-group">Próximos passos</div>
+    <div class="ck"><div class="box"></div><span>Contato do contador argentino do casal</span></div>
+    <div class="ck"><div class="box"></div><span>Indicar contador no Brasil para entregar a declaração de saída</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="cta">
+  <h2>Ficou alguma dúvida?</h2>
+  <p>Falem comigo diretamente pelo WhatsApp.</p>
+  <a class="btn" href="https://wa.me/5599991756837?text=Ol%C3%A1%20Matheus%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20a%20sa%C3%ADda%20fiscal" target="_blank" rel="noopener">Falar com o Matheus</a>
+  <div class="sign">
+    <b>Matheus Melo</b>
+    <small>FINANCIAL ADVISOR MASTER · PORTFEL | GRUPO PRIMO</small>
+  </div>
+  <p class="disc">Material de orientação e planejamento financeiro, de caráter educativo. Não é parecer jurídico nem contábil. As regras citadas consideram a legislação vigente em dezembro de 2026: Convenção Brasil–Argentina (Decreto 87.976/1982 e Decreto 9.482/2018), Lei 15.270/2025, Resolução Conjunta BCB/CVM nº 13/2024 e orientações da Receita Federal sobre saída definitiva. A legislação argentina muda com frequência. Entregas à Receita Federal e cálculos de imposto devem ser validados por contador habilitado no Brasil e na Argentina.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var PASS = 'dayse2026';
+  var gate = document.getElementById('gate'), app = document.getElementById('app');
+  var input = document.getElementById('pw'), err = document.getElementById('gate-err');
+  function unlock(){ gate.style.display='none'; app.style.display='block'; window.scrollTo(0,0); }
+  function tryEnter(){
+    if(input.value.trim().toLowerCase() === PASS){ unlock(); }
+    else { err.textContent = 'Senha incorreta. Tente novamente.'; input.value=''; input.focus(); }
+  }
+  document.getElementById('enter').addEventListener('click', tryEnter);
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter') tryEnter(); });
+  input.focus();
+
+  // Accordion
+  document.querySelectorAll('.acc').forEach(function(acc){
+    var btn = acc.querySelector('button'), body = acc.querySelector('.body');
+    btn.addEventListener('click', function(){
+      var open = acc.classList.toggle('open');
+      body.style.maxHeight = open ? body.scrollHeight + 'px' : '0';
+    });
+  });
+
+  // Checklist
+  var items = document.querySelectorAll('.ck');
+  var count = document.getElementById('ck-count'), bar = document.getElementById('ck-bar');
+  function update(){
+    var done = document.querySelectorAll('.ck.done').length;
+    count.textContent = done + ' / ' + items.length;
+    bar.style.width = (items.length ? done / items.length * 100 : 0) + '%';
+  }
+  items.forEach(function(it){
+    it.addEventListener('click', function(){
+      it.classList.toggle('done');
+      it.querySelector('.box').textContent = it.classList.contains('done') ? '✓' : '';
+      update();
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>
